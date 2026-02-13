@@ -1,0 +1,26 @@
+{
+  "buildCommand": "npm run build",
+  "devCommand": "npm run dev",
+  "installCommand": "npm install",
+  "framework": "nextjs",
+  "regions": ["iad1"],
+  "env": {
+    "NEXT_PUBLIC_APP_NAME": "AILaunchpad",
+    "NEXT_PUBLIC_APP_TAGLINE": "The Self-Upgrading AI Career Platform"
+  },
+  "crons": [
+    {
+      "path": "/api/monitoring",
+      "schedule": "0 0 * * *"
+    },
+    {
+      "path": "/api/monitoring?type=weekly-evaluation",
+      "schedule": "0 23 * * 0"
+    }
+  ],
+  "functions": {
+    "app/api/**/*.ts": {
+      "maxDuration": 60
+    }
+  }
+}
